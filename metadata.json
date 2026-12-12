@@ -1,0 +1,6 @@
+{
+  "name": "AROTIP Tool",
+  "description": "Android diagnostic console for host device information, USB OTG detection, Apple connectivity checks, and official iOS recovery guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
