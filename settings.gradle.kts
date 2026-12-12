@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "AROTIP Tool"
+rootProject.name = "Product Booster"
 
 include(":app")

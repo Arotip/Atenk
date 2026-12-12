@@ -1,28 +1,33 @@
 package com.example
 
-import android.content.BroadcastReceiver
-import android.content.Context
+import android.Manifest
+import android.app.TimePickerDialog
 import android.content.Intent
-import android.content.IntentFilter
-import android.hardware.usb.UsbManager
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.diagnostics.ServiceDiagnosticViewModel
-import com.example.ui.ArotipConsoleScreen
-import com.example.ui.theme.ArotipServiceTheme
+import com.example.booster.ProductBoosterViewModel
+import com.example.ui.ProductBoosterScreen
+import com.example.ui.theme.ProductBoosterTheme
+import java.util.Calendar
 
 class MainActivity : ComponentActivity() {
 
-  private val viewModel: ServiceDiagnosticViewModel by viewModels {
-    ServiceDiagnosticViewModel.Factory(application)
+  private val viewModel: ProductBoosterViewModel by viewModels {
+    ProductBoosterViewModel.Factory(application)
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,39 +40,84 @@ class MainActivity : ComponentActivity() {
     setContent {
       val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-      DisposableEffect(Unit) {
-        val receiver =
-          object : BroadcastReceiver() {
-            override fun onReceive(context: Context?, intent: Intent?) {
-              viewModel.refreshUsbDevices(openSheet = false)
-            }
+      val notificationPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+          if (!granted) {
+            Toast.makeText(
+                this,
+                "Izin notifikasi ditolak; pengingat mungkin tidak tampil di bilah status.",
+                Toast.LENGTH_LONG,
+              )
+              .show()
           }
-        val filter =
-          IntentFilter().apply {
-            addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
-            addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
-          }
-        ContextCompat.registerReceiver(
-          this@MainActivity,
-          receiver,
-          filter,
-          ContextCompat.RECEIVER_NOT_EXPORTED,
-        )
-        onDispose { unregisterReceiver(receiver) }
+        }
+
+      LaunchedEffect(Unit) {
+        if (
+          Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+              this@MainActivity,
+              Manifest.permission.POST_NOTIFICATIONS,
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+          notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
       }
 
-      ArotipServiceTheme {
-        ArotipConsoleScreen(
+      ProductBoosterTheme {
+        ProductBoosterScreen(
           uiState = uiState,
-          onOpenDeviceInfo = viewModel::openDeviceInfo,
-          onScanUsbDevices = { viewModel.refreshUsbDevices(openSheet = true) },
-          onCheckAppleConnectivity = viewModel::checkAppleConnectivity,
-          onOpenActivationGuide = viewModel::openActivationGuide,
-          onOpenRecoveryGuide = viewModel::openRecoveryGuide,
-          onDismissSheet = viewModel::dismissSheet,
-          onBuildReport = viewModel::buildCopyableReport,
+          onOpenAddProduct = viewModel::openAddProduct,
+          onOpenEditProduct = viewModel::openEditProduct,
+          onRequestDeleteProduct = viewModel::requestDeleteProduct,
+          onConfirmDeleteProduct = viewModel::confirmDeleteProduct,
+          onCancelDeleteProduct = viewModel::cancelDeleteProduct,
+          onSaveProduct = { name, price, link, note ->
+            viewModel.saveProduct(name, price, link, note)
+          },
+          onDismissProductSheet = viewModel::dismissProductSheet,
+          onOpenReminderPicker = { showReminderTimePicker() },
+          onOpenCalculator = viewModel::openCalculator,
+          onDismissCalculator = viewModel::dismissCalculator,
+          onOpenProductLink = { link -> openShopeeLink(link) },
         )
       }
+    }
+  }
+
+  private fun showReminderTimePicker() {
+    val now = Calendar.getInstance()
+    TimePickerDialog(
+        this,
+        { _, hour, minute ->
+          val formatted = viewModel.scheduleReminder(hour, minute)
+          Toast.makeText(this, "Pengingat dipasang untuk $formatted.", Toast.LENGTH_LONG).show()
+        },
+        now.get(Calendar.HOUR_OF_DAY),
+        now.get(Calendar.MINUTE),
+        true,
+      )
+      .show()
+  }
+
+  private fun openShopeeLink(link: String) {
+    val trimmed = link.trim()
+    val targetUrl =
+      when {
+        trimmed.isBlank() -> "https://shopee.co.id"
+        trimmed.startsWith("http://", ignoreCase = true) ||
+          trimmed.startsWith("https://", ignoreCase = true) -> trimmed
+        else -> "https://$trimmed"
+      }
+    try {
+      startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
+    } catch (_: Exception) {
+      Toast.makeText(
+          this,
+          "Link tidak valid atau tidak ada aplikasi yang mendukung.",
+          Toast.LENGTH_LONG,
+        )
+        .show()
     }
   }
 }

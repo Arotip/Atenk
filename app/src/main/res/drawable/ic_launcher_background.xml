@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
@@ -14,10 +14,10 @@
                 android:startY="0"
                 android:type="linear">
                 <item
-                    android:color="#FF0C121E"
+                    android:color="#FF0D121C"
                     android:offset="0.0" />
                 <item
-                    android:color="#FF1B2D4B"
+                    android:color="#FF162736"
                     android:offset="1.0" />
             </gradient>
         </aapt:attr>

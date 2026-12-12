@@ -1,41 +1,23 @@
 <resources>
-    <string name="app_name">AROTIP Tool</string>
-    <string name="brand_name">AROTIP</string>
-    <string name="brand_subtitle">iPHONE SERVICE TOOL • ANDROID EDITION</string>
-    <string name="console_title">DEVICE SERVICE CONSOLE</string>
-    <string name="console_subtitle">Diagnostic utilities and official recovery guidance</string>
-    <string name="status_ready">Ready. Connect a device or choose a diagnostic tool.</string>
-    <string name="status_checking_apple">Checking connection to apple.com…</string>
-    <string name="status_scanning_usb">Scanning USB OTG bus…</string>
-    <string name="notice_disclaimer">NOTICE: This app does not unlock, bypass, remove, or alter iCloud Activation Lock or MDM. It provides diagnostics and official recovery information only.</string>
-
-    <string name="action_device_info_num">01</string>
-    <string name="action_device_info_title">Device information</string>
-    <string name="action_device_info_subtitle">Show Android host hardware &amp; OS details</string>
-
-    <string name="action_usb_num">02</string>
-    <string name="action_usb_title">USB device detection</string>
-    <string name="action_usb_subtitle">Inspect USB OTG devices visible to Android</string>
-
-    <string name="action_apple_num">03</string>
-    <string name="action_apple_title">Apple service connectivity</string>
-    <string name="action_apple_subtitle">Check HTTPS reachability to apple.com</string>
-
-    <string name="action_activation_num">04</string>
-    <string name="action_activation_title">Activation Lock guidance</string>
-    <string name="action_activation_subtitle">Open official Apple account recovery checklist</string>
-
-    <string name="action_recovery_num">05</string>
-    <string name="action_recovery_title">iOS recovery guidance</string>
-    <string name="action_recovery_subtitle">Steps for official update or restore via Mac/PC</string>
-
-    <string name="button_close">Close</string>
-    <string name="button_copy_report">Copy Report</string>
-    <string name="button_refresh">Refresh</string>
-    <string name="button_open_iforgot">Open iforgot.apple.com</string>
-    <string name="button_open_apple_support">Apple Support</string>
-    <string name="copied_toast">Diagnostic report copied to clipboard</string>
-    <string name="status_console_label">LIVE STATUS CONSOLE</string>
-    <string name="usb_connected_badge">%1$d USB</string>
-    <string name="usb_none_badge">No USB</string>
+    <string name="app_name">Product Booster</string>
+    <string name="brand_title">AROTIP PRODUCT BOOSTER</string>
+    <string name="brand_subtitle">SHOPEE SELLER ASSISTANT • DARK PRO</string>
+    <string name="dashboard_tag">DASHBOARD TOKO</string>
+    <string name="dashboard_products_count">%1$d produk tersimpan</string>
+    <string name="dashboard_desc">Kelola katalog, buka produk di Shopee, dan pasang pengingat manual.</string>
+    <string name="btn_add_product">+ TAMBAH PRODUK</string>
+    <string name="btn_set_reminder">PASANG PENGINGAT BOOSTER</string>
+    <string name="btn_calculator">KALKULATOR LABA &amp; ROAS</string>
+    <string name="section_products_title">PRODUK TOKO</string>
+    <string name="empty_products_title">Belum ada produk</string>
+    <string name="empty_products_desc">Tekan Tambah Produk untuk mulai mencatat katalog jualan Anda.</string>
+    <string name="btn_open_shopee">BUKA SHOPEE</string>
+    <string name="btn_edit">EDIT</string>
+    <string name="btn_delete">HAPUS</string>
+    <string name="section_note_title">CATATAN</string>
+    <string name="section_note_body">Aplikasi ini adalah asisten pengingat dan analisis. Penaikan produk tetap dilakukan sendiri melalui fitur resmi di aplikasi Shopee. Aplikasi tidak login ke akun Shopee dan tidak menjalankan klik/bot otomatis.</string>
+    <string name="reminder_channel_name">Pengingat Booster</string>
+    <string name="reminder_notif_title">Waktunya cek produk Shopee</string>
+    <string name="reminder_notif_body">Buka AROTIP Product Booster dan evaluasi produkmu.</string>
+    <string name="active_reminder_badge">Pengingat aktif: %1$s</string>
 </resources>
